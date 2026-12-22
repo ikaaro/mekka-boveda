@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://jizqysazuyudozvvmqkm.supabase.co; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#070707">
+<title>Mekka</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Michroma&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="panel.css">
+</head>
+<body>
+<div id="espera" class="espera" role="status">Abriendo…</div>
+
+<!-- entrar -->
+<main id="vEntrar" class="puerta oculto">
+  <form class="caja vidrio" id="fEntrar" autocomplete="on" novalidate>
+    <img class="logo" src="logo.png" alt="Mekka">
+    <h1>Panel de claves</h1>
+    <label>Usuario<input id="eUsuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+    <label>Contraseña<input id="eClave" type="password" name="password" autocomplete="current-password" required></label>
+    <label>Código de Google Authenticator<input id="eTotp" class="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" required></label>
+    <button class="btn" type="submit">Entrar</button>
+    <p class="msg" role="alert"></p>
+    <button class="liga" type="button" id="irOlvide">Olvidé mi contraseña</button>
+  </form>
+</main>
+
+<!-- crear acceso / cambiar contraseña -->
+<main id="vCrear" class="puerta oculto">
+  <form class="caja vidrio" id="fCrear" autocomplete="on" novalidate>
+    <img class="logo" src="logo.png" alt="Mekka">
+    <h1 id="cTitulo">Crea tu acceso</h1>
+    <p class="txt" id="cTexto"></p>
+    <button class="btn sec" type="button" id="cPedir">Mandar código al correo de Mekka</button>
+    <label>Código que llegó al correo<input id="cCodigo" class="cod" inputmode="numeric" autocomplete="off" maxlength="9" placeholder="0000 0000" required></label>
+    <label id="cUsuarioL">Usuario<input id="cUsuario" name="username" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+    <label>Contraseña nueva<input id="cClave" type="password" name="new-password" autocomplete="new-password" minlength="10" required><small>Mínimo 10 caracteres</small></label>
+    <label>Repite la contraseña<input id="cClave2" type="password" autocomplete="new-password" required></label>
+    <label id="cTotpL">Código de Google Authenticator<input id="cTotp" class="cod" inputmode="numeric" autocomplete="off" maxlength="7" placeholder="000 000"></label>
+    <button class="btn" type="submit" id="cSeguir">Continuar</button>
+    <p class="msg" role="alert"></p>
+    <button class="liga" type="button" id="cVolver">Volver</button>
+  </form>
+</main>
+
+<main id="vQr" class="puerta oculto">
+  <form class="caja vidrio" id="fQr" novalidate>
+    <h1>Conecta tu teléfono</h1>
+    <p class="txt">Abre Google Authenticator, toca el botón + y escanea este código.</p>
+    <div class="qr" id="qr"></div>
+    <details><summary>No puedo escanearlo</summary><p class="txt">En la app elige “Ingresar clave de configuración” y escribe:</p><code id="qrTxt"></code></details>
+    <label>Código que sale en la app<input id="qTotp" class="cod" inputmode="numeric" autocomplete="one-time-code" maxlength="7" placeholder="000 000" required></label>
+    <button class="btn" type="submit">Terminar</button>
+    <p class="msg" role="alert"></p>
+  </form>
+</main>
+
+<!-- panel -->
+<div id="vPanel" class="panel oculto">
+  <header><img class="logo" src="logo.png" alt="Mekka"><button class="btn mini sec" id="salir" type="button">Salir</button></header>
+  <h1>Claves <span>de tus clientes.</span></h1>
+  <div class="acciones">
+    <button class="accion vidrio" data-tipo="producto" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3M13.5 9.5l2 2"/></svg><b>Generar clave de producto</b><small>Para instalar Mekka en una computadora</small></button>
+    <button class="accion vidrio" data-tipo="actualizacion" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5"/><path d="M3 4.5v5h5M21 19.5v-5h-5"/></svg><b>Generar clave de actualización</b><small>Para pasar a la versión nueva, una sola vez</small></button>
+  </div>
+  <section>
+    <h2>Buscar la clave de un cliente</h2>
+    <form class="buscar vidrio" id="fBuscar" role="search" novalidate><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.8-3.8"/></svg>
+      <input id="q" type="search" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Correo, número o nombre del gimnasio" aria-label="Correo, número o nombre del gimnasio"><button class="btn mini" type="submit">Buscar</button></form>
+    <p class="msg" id="bMsg" role="status"></p>
+    <div id="lista"></div>
+  </section>
+  <p class="pie">¿Entregaste una clave antes de tener este panel? <button class="liga" type="button" id="enlazar">Enlázala a su dueño</button> para poder buscarla.</p>
+</div>
+
+<dialog id="dlg" class="vidrio" aria-labelledby="dTitulo">
+  <form id="fClave" novalidate>
+    <h2 id="dTitulo"></h2>
+    <label id="dClaveL">Clave<input id="dClave" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="MEKKA-XXXX-XXXX-XXXX"></label>
+    <label>Correo del dueño<input id="dCorreo" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+    <label>Nombre del gimnasio<input id="dGym" autocomplete="off" maxlength="80" required></label>
+    <label>Número de contacto del dueño<input id="dTel" type="tel" inputmode="tel" autocomplete="off" placeholder="10 dígitos" required></label>
+    <p class="msg" role="alert"></p>
+    <div class="fila"><button class="btn sec" type="button" data-cerrar>Cancelar</button><button class="btn" type="submit" id="dOk">Generar</button></div>
+  </form>
+  <div id="dListo" class="oculto">
+    <h2 id="lTitulo"></h2><p class="txt" id="lDe"></p>
+    <output class="clave" id="lClave"></output>
+    <p class="txt aviso oculto" id="lAntes"></p>
+    <div class="fila"><button class="btn" type="button" id="lCopiar">Copiar clave</button><a class="btn sec" id="lWa" target="_blank" rel="noopener noreferrer">Por WhatsApp</a></div>
+    <button class="liga" type="button" data-cerrar>Cerrar</button>
+  </div>
+</dialog>
+<script src="panel.js"></script>
+</body>
+</html>
