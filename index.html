@@ -67,6 +67,8 @@
   <div class="acciones">
     <button class="accion vidrio" data-tipo="producto" type="button"><svg viewBox="0 0 24 24"><circle cx="8" cy="15" r="4.5"/><path d="m11.3 11.7 8.2-8.2M16 7l3 3M13.5 9.5l2 2"/></svg><b>Generar clave de producto</b><small>Para instalar Mekka en una computadora</small></button>
     <button class="accion vidrio" data-tipo="actualizacion" type="button"><svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4L3 9.5M4 13a8 8 0 0 0 14.3 4l2.7-2.5"/><path d="M3 4.5v5h5M21 19.5v-5h-5"/></svg><b>Generar clave de actualización</b><small>Para pasar a la versión nueva, una sola vez</small></button>
+    <button class="accion vidrio" data-tipo="whatsapp" type="button"><svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-12.9 7.5L3 20l1.1-4.6A8.5 8.5 0 1 1 21 11.5z"/><path d="M8.5 10h7M8.5 13.5h4.5"/></svg><b>Activar WhatsApp</b><small>Para una computadora que ya tiene Mekka</small></button>
+    <button class="accion vidrio" data-tipo="multisucursal" type="button"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V8l5-3v16M14 21V11h5v10"/><path d="M7.5 10v.01M7.5 13.5v.01M16.5 14v.01M16.5 17.5v.01"/></svg><b>Activar Multisucursal</b><small>Para la computadora que ya tiene Mekka</small></button>
   </div>
   <section>
     <h2>Buscar la clave de un cliente</h2>
@@ -85,6 +87,9 @@
     <label>Correo del dueño<input id="dCorreo" type="email" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
     <label>Nombre del gimnasio<input id="dGym" autocomplete="off" maxlength="80" required></label>
     <label>Número de contacto del dueño<input id="dTel" type="tel" inputmode="tel" autocomplete="off" placeholder="10 dígitos" required></label>
+    <fieldset id="dMods"><legend>Esta licencia incluye</legend>
+      <label class="chk"><input type="checkbox" value="whatsapp"> WhatsApp</label>
+      <label class="chk"><input type="checkbox" value="multisucursal"> Multisucursal (es una sucursal extra)</label></fieldset>
     <p class="msg" role="alert"></p>
     <div class="fila"><button class="btn sec" type="button" data-cerrar>Cancelar</button><button class="btn" type="submit" id="dOk">Generar</button></div>
   </form>

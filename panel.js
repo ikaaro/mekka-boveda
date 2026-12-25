@@ -63,24 +63,25 @@
   $('salir').addEventListener('click', async () => { try{ await api('salir'); }catch(_){} fin('Sesión cerrada.'); });
 
   // ---------------------------------------------------------------- generar
-  const NOMBRE = { producto: 'clave de producto', actualizacion: 'clave de actualización' };
+  const NOMBRE = { producto: 'clave de producto', actualizacion: 'clave de actualización', whatsapp: 'clave para activar WhatsApp', multisucursal: 'clave para activar Multisucursal' };
+  const MODS = { whatsapp: 'WhatsApp', multisucursal: 'Multisucursal' }, incluye = m => (m || '').split(',').filter(Boolean).map(x => MODS[x] || x).join(' y ');
   function abrir(t){
     tipo = t; const en = t === 'enlazar';
     $('dTitulo').textContent = en ? 'Enlazar una clave entregada' : 'Generar ' + NOMBRE[t];
-    $('dClaveL').classList.toggle('oculto', !en); $('dClave').required = en; $('dOk').textContent = en ? 'Enlazar' : 'Generar';
+    $('dClaveL').classList.toggle('oculto', !en); $('dClave').required = en; $('dOk').textContent = en ? 'Enlazar' : 'Generar'; $('dMods').classList.toggle('oculto', t !== 'producto');
     $('fClave').reset(); aviso($('fClave')); $('fClave').querySelectorAll('.mal').forEach(x => x.classList.remove('mal'));
     $('fClave').classList.remove('oculto'); $('dListo').classList.add('oculto'); $('dlg').showModal(); (en ? $('dClave') : $('dCorreo')).focus();
   }
   document.querySelectorAll('[data-tipo]').forEach(b => b.addEventListener('click', () => abrir(b.dataset.tipo)));
   $('enlazar').addEventListener('click', () => abrir('enlazar'));
   document.querySelectorAll('[data-cerrar]').forEach(b => b.addEventListener('click', () => $('dlg').close()));
-  const mensaje = r => 'Hola, esta es tu ' + NOMBRE[r.tipo] + ' de Mekka Fitness Control para ' + (r.gimnasio || 'tu gimnasio') + ':\n\n' + r.clave + '\n\n' + (r.tipo === 'producto' ? 'Escríbela cuando el instalador te la pida. Sirve para una computadora.' : 'Úsala en Mekka, en Configuración › General › Actualizaciones. Sirve una sola vez.');
+  const mensaje = r => 'Hola, esta es tu ' + NOMBRE[r.tipo] + ' de Mekka Fitness Control para ' + (r.gimnasio || 'tu gimnasio') + ':\n\n' + r.clave + '\n\n' + (r.tipo === 'producto' ? 'Escríbela cuando el instalador te la pida. Sirve para una computadora.' + (incluye(r.modulos) ? ' Incluye ' + incluye(r.modulos) + '.' : '') : r.tipo === 'actualizacion' ? 'Úsala en Mekka, en Configuración › General › Actualizaciones. Sirve una sola vez.' : 'Úsala en Mekka, en Configuración › ' + MODS[r.tipo] + ' › Ya tengo mi clave. Sirve para una computadora.');
   const wa = r => 'https://wa.me/' + r.telefono + '?text=' + encodeURIComponent(mensaje(r));
   $('fClave').addEventListener('submit', e => { e.preventDefault(); enviar(e.target, async () => {
     const d = { correo: $('dCorreo').value, gimnasio: $('dGym').value, telefono: $('dTel').value }, en = tipo === 'enlazar';
-    const r = await api(en ? 'enlazar' : 'generar', Object.assign(d, en ? { clave: $('dClave').value } : { tipo }));
-    $('lTitulo').textContent = en ? 'Clave enlazada' : 'Clave lista'; $('lDe').textContent = r.gimnasio + ' · ' + r.correo; $('lClave').textContent = r.clave;
-    $('lAntes').classList.toggle('oculto', !r.antes); $('lAntes').textContent = r.antes ? 'Este correo ya tenía ' + r.antes + ' ' + (r.antes === 1 ? NOMBRE[r.tipo] : NOMBRE[r.tipo].replace('clave', 'claves')) + ' antes de esta.' : '';
+    const r = await api(en ? 'enlazar' : 'generar', Object.assign(d, en ? { clave: $('dClave').value } : { tipo, modulos: [...$('dMods').querySelectorAll('input:checked')].map(x => x.value) }));
+    $('lTitulo').textContent = en ? 'Clave enlazada' : 'Clave lista'; $('lDe').textContent = r.gimnasio + ' · ' + r.correo + (incluye(r.modulos) ? ' · Incluye ' + incluye(r.modulos) : ''); $('lClave').textContent = r.clave;
+    $('lAntes').classList.toggle('oculto', !r.antes); $('lAntes').textContent = r.antes ? 'Este correo ya tenía ' + r.antes + ' ' + (r.antes === 1 ? NOMBRE[r.tipo] : NOMBRE[r.tipo].replace(/^clave/, 'claves')) + ' antes de esta.' : '';
     $('lWa').href = wa(r); $('lCopiar').textContent = 'Copiar clave'; $('lCopiar').onclick = () => copiar(r.clave, $('lCopiar'));
     $('fClave').classList.add('oculto'); $('dListo').classList.remove('oculto'); $('lCopiar').focus();
   }); });
@@ -103,7 +104,7 @@
       l.forEach(r => {
         const c = el('article', 'res'), cab = el('div', 'cab'), e2 = r.estado || 'libre';
         cab.append(el('b', '', r.gimnasio || r.correo || 'Venta de la tienda'), el('span', 'est ' + (e2 === 'activada' ? 'usada' : e2), EST[e2] || e2));
-        const N = NOMBRE[r.tipo]; c.append(cab, el('div', 'datos', [N.charAt(0).toUpperCase() + N.slice(1), r.gimnasio ? r.correo : '', tel(r.telefono), r.nota].filter(Boolean).join(' · ')),
+        const N = NOMBRE[r.tipo]; c.append(cab, el('div', 'datos', [N.charAt(0).toUpperCase() + N.slice(1), incluye(r.modulos) ? 'Incluye ' + incluye(r.modulos) : '', r.gimnasio ? r.correo : '', tel(r.telefono), r.nota].filter(Boolean).join(' · ')),
           el('div', 'datos', 'Creada el ' + fecha(r.creada) + (r.usada ? ' · ' + (r.tipo === 'producto' ? 'Instalada' : 'Usada') + ' el ' + fecha(r.usada) : '')));
         const k = el('div', 'k');
         if(r.clave){ const cp = el('button', 'btn mini sec', 'Copiar'); cp.type = 'button'; cp.onclick = () => copiar(r.clave, cp); k.append(el('code', '', r.clave), cp);

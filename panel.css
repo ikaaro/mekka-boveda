@@ -58,3 +58,7 @@ dialog::backdrop{ background:rgba(0,0,0,.68); } dialog h2{ font-size:23px; } dia
 .aviso{ color:var(--warn); }
 @media (max-width:620px){ .acciones{ grid-template-columns:1fr; } .accion{ padding:20px; } .accion svg{ margin-bottom:16px; } #dListo .fila{ flex-direction:column; } .panel header{ margin-bottom:32px; } }
 @media (prefers-reduced-motion:reduce){ *{ transition:none !important; } }
+
+/* [modulos-v1] */
+fieldset{ border:1px solid rgba(255,255,255,.12); border-radius:16px; padding:10px 14px 12px; margin:0 0 14px; } fieldset legend{ font-size:12.5px; color:#A8A8A8; padding:0 6px; }
+label.chk{ display:flex; align-items:center; gap:10px; margin:6px 0 0; color:#F2F2F2; font-size:14px; } label.chk input{ width:18px; height:18px; min-height:0; margin:0; flex:none; accent-color:#F5F5F5; }
